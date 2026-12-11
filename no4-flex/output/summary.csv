@@ -1,0 +1,4 @@
+"strategy","scenarios","feasible","missed_target","paired","paired_mean_cost_eur","paired_mean_abs_imbalance_mwh"
+"cheapest",96,72,24,48,-28.4375,0.541666666666667
+"early",96,72,8,48,7.65625,0.6875
+"robust",96,72,16,48,-22.2395833333333,0.520833333333333
