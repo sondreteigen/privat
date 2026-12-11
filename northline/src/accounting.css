@@ -1,0 +1,288 @@
+#accounting {
+  --accounting-line: var(--console-detail-line, #19374d);
+  --accounting-inset: var(--console-detail-inset, 18px);
+}
+
+#accounting .page-heading .page-actions {
+  min-width: 0;
+  max-width: 100%;
+  justify-content: flex-end;
+}
+
+#accounting .page-heading .page-actions .button { min-width: 0; min-height: 38px; }
+
+#accounting .accounting-panel {
+  min-width: 0;
+  border-color: #25465e;
+  background: radial-gradient(ellipse at 8% 0%, #13374d67, transparent 27rem), var(--console-glass, #081323);
+  box-shadow: 0 10px 25px #01071052, inset 0 1px #9adbff14;
+}
+
+#accounting .accounting-panel .card-header {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 20px;
+  padding: 17px var(--accounting-inset) 0;
+}
+
+#accounting .accounting-summary { min-width: 0; }
+
+#accounting .accounting-summary p {
+  margin: 4px 0 0;
+  color: var(--console-muted, #99b3cb);
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+#accounting .accounting-filters {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 22rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 8px 11px;
+}
+
+#accounting .accounting-filter {
+  min-width: 0;
+  flex: 0 1 9.5rem;
+  color: #bad5e9;
+}
+
+#accounting .accounting-filter :is(input, select) {
+  min-width: 0;
+  min-height: 39px;
+  border-color: #25465e;
+  background: var(--console-input, #060f1d);
+}
+
+#accounting .accounting-filters .field-search { min-width: 0; min-height: 39px; flex: 0 1 15rem; }
+#accounting .accounting-filters .field-search input { width: 100%; min-width: 0; }
+
+#accounting .accounting-scroll-hint { display: none; }
+
+#accounting .accounting-scroll {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 14px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--console-line, #234b67) var(--console-input, #060f1d);
+}
+
+#accounting .accounting-table { min-width: 60rem; font-size: .84rem; }
+
+#accounting .accounting-table thead {
+  color: #b4cde0;
+  background: #091929;
+  font-size: .67rem;
+}
+
+#accounting .accounting-table :is(th, td) {
+  padding-block: 10px;
+  border-color: var(--accounting-line);
+}
+
+#accounting .accounting-table :is(th, td):nth-child(-n+3) { text-align: left; }
+#accounting .accounting-table tbody tr:nth-child(even) { background: #0c203259; }
+#accounting .accounting-table tbody tr:is(:hover, :focus-within) { background: #15334c80; }
+
+#accounting .accounting-table .numeric {
+  color: #dbeeff;
+  font-family: var(--console-mono, monospace);
+  font-size: .77rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#accounting .accounting-table .numeric:is(.positive, .negative, .is-positive, .is-negative) { font-weight: 660; }
+#accounting .accounting-table .quote-meta { color: #a2bcd2; }
+
+#accounting :is(.accounting-scroll, .accounting-pager .button, .accounting-filter :is(input, select)):focus-visible {
+  outline: 2px solid var(--console-cyan, #36dbff);
+  outline-offset: 2px;
+}
+
+#accounting .accounting-scroll:focus-visible { outline-offset: -2px; }
+
+#accounting .accounting-pager {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 9px var(--accounting-inset);
+  border-top: 1px solid var(--accounting-line);
+  border-radius: 0 0 8px 8px;
+  background: #07152381;
+}
+
+#accounting .accounting-pager .button { min-height: 34px; padding-inline: 9px; font-size: .78rem; }
+#accounting .accounting-pager .button:disabled { cursor: default; opacity: .58; }
+
+#accounting #accounting-page {
+  color: var(--console-muted, #99b3cb);
+  font-family: var(--console-mono, monospace);
+  font-size: .71rem;
+  text-align: center;
+}
+
+#holdings .holding-row .row-actions { white-space: normal; }
+
+#holdings .holding-row .close-trade-button {
+  display: inline-flex;
+  min-height: 29px;
+  align-items: center;
+  margin-inline-start: 4px;
+  padding: 2px 7px;
+  border: 1px solid #315c75;
+  border-radius: 5px;
+  color: #abeaff;
+  background: #102b405c;
+  font-size: .74rem;
+  white-space: nowrap;
+}
+
+#holdings .holding-row .close-trade-button:not(:disabled):hover {
+  border-color: #4e91ab;
+  color: #e8faff;
+  background: #173b52;
+}
+
+#holdings .holding-row .close-trade-button:disabled { cursor: default; opacity: .58; }
+
+#close-trade-dialog {
+  --close-edge: var(--console-detail-line, #19374d);
+  width: min(535px, calc(100% - 28px));
+  max-height: calc(100% - 30px);
+  max-height: calc(100dvh - 30px);
+}
+
+#close-trade-dialog .dialog-heading { gap: 10px; }
+#close-trade-dialog .dialog-heading > div { min-width: 0; }
+#close-trade-dialog .dialog-heading h2 { overflow-wrap: anywhere; }
+#close-trade-dialog .dialog-body { min-width: 0; }
+
+#close-trade-dialog .close-trade-summary {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+  padding: 10px 11px;
+  border: 1px solid #28485e;
+  border-radius: 7px;
+  color: #cce6f6;
+  background: linear-gradient(150deg, #112c43, #09182a);
+}
+
+#close-trade-dialog .close-trade-summary p { margin: 0; line-height: 1.45; overflow-wrap: anywhere; }
+#close-trade-dialog .close-trade-summary :is(button, a) { width: fit-content; max-width: 100%; min-height: 33px; }
+#close-trade-dialog .close-trade-summary .text-button { padding-inline: 6px; color: #aaedff; }
+
+#close-trade-dialog .close-trade-fields :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#close-trade-dialog .close-trade-fields :is(input, select):is(:user-invalid, [aria-invalid='true']) { border-color: #ce7a96; }
+
+#close-trade-dialog .close-trade-review { display: grid; min-width: 0; gap: 9px; }
+
+#close-trade-dialog .close-trade-review h3 {
+  margin: 0;
+  color: #e8f8ff;
+  font-size: 1rem;
+  font-weight: 660;
+}
+
+#close-trade-dialog .close-trade-review-grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+#close-trade-dialog .close-trade-review-item {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--close-edge);
+  border-radius: 6px;
+  background: #081928;
+}
+
+#close-trade-dialog .close-trade-review-item:has(.positive, .negative, .is-positive, .is-negative) {
+  border-color: #376078;
+  background: linear-gradient(140deg, #102d40, #0a1c2d);
+}
+
+#close-trade-dialog .close-trade-review-item:has(#close-review-pnl) {
+  grid-column: 1 / -1;
+  border-color: #39708a;
+  background: linear-gradient(145deg, #14354a, #0a2031);
+}
+
+#close-trade-dialog .close-trade-review-item dt {
+  color: #acc7df;
+  font-size: .74rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+#close-trade-dialog .close-trade-review-item dd {
+  min-width: 0;
+  margin: 0;
+  color: #edf9ff;
+  font-family: var(--console-mono, monospace);
+  font-size: .88rem;
+  font-weight: 620;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+#close-trade-dialog #close-review-pnl { font-size: 1.03rem; }
+
+#close-trade-dialog .dialog-actions .button { min-width: 0; white-space: normal; text-align: center; }
+#close-trade-dialog .dialog-actions .button:disabled { cursor: default; }
+
+@media (max-width: 1040px) {
+  #accounting .accounting-scroll-hint {
+    display: block;
+    margin: 11px var(--accounting-inset) 0;
+    color: var(--console-muted, #99b3cb);
+    font-size: .72rem;
+  }
+  #accounting .accounting-scroll { margin-top: 7px; }
+}
+
+@media (max-width: 690px) {
+  #accounting .page-heading .page-actions { justify-content: flex-start; }
+  #accounting .accounting-filters { flex-basis: 100%; justify-content: flex-start; }
+  #accounting .accounting-filters .field-search { flex: 1 1 10rem; }
+}
+
+@media (max-width: 500px) {
+  #accounting .page-heading .page-actions .button { min-height: 37px; text-align: center; white-space: normal; }
+  #accounting .accounting-panel .card-header { padding-top: 14px; }
+  #accounting .accounting-filter { flex: 1 1 10.25rem; }
+  #accounting .accounting-filter :is(input, select), #accounting .accounting-filters .field-search input { font-size: 16px; }
+  #accounting .accounting-pager .button { min-height: 36px; }
+  #holdings .holding-row .close-trade-button { min-height: 34px; }
+  #close-trade-dialog { width: calc(100% - 20px); max-height: calc(100dvh - 20px); }
+  #close-trade-dialog .close-trade-review-item { padding-inline: 8px; }
+}
+
+@media (max-width: 355px) {
+  .sidebar .main-nav:has(> .nav-link[href='#accounting']) { display: flex; }
+  .sidebar .main-nav > .nav-link[href='#accounting'] { min-width: 3.25rem; }
+  #accounting .accounting-filters .field-search { flex-basis: 100%; }
+  #close-trade-dialog .close-trade-fields { grid-template-columns: minmax(0, 1fr); }
+}

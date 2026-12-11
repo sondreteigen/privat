@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050c18">
+  <meta name="description" content="Northline tracks your US stocks, crypto, and memecoins with a searchable asset directory and portfolio dashboard.">
+  <title>Northline · Investment Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="chart.css">
+  <link rel="stylesheet" href="theme-assets.css">
+  <link rel="stylesheet" href="command.css">
+  <link rel="stylesheet" href="console-components.css">
+  <link rel="stylesheet" href="network-navigation.css">
+  <link rel="stylesheet" href="calculators.css">
+  <link rel="stylesheet" href="scenario-calculators.css">
+  <link rel="stylesheet" href="trade-preview.css">
+  <link rel="stylesheet" href="rebalance.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="accounting.css">
+  <script src="portfolio.js" defer></script>
+  <script src="providers.js" defer></script>
+  <script src="demo.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="us-market.js" defer></script>
+  <script src="filings.js" defer></script>
+  <script src="us-directory.js" defer></script>
+  <script src="token-directory.js" defer></script>
+  <script src="discover.js" defer></script>
+  <script src="options-calculator.js" defer></script>
+  <script src="compound-calculator.js" defer></script>
+  <script src="scenario-helpers.js" defer></script>
+  <script src="scenario-event.js" defer></script>
+  <script src="scenario-runway.js" defer></script>
+  <script src="scenario-token.js" defer></script>
+  <script src="scenario-nok.js" defer></script>
+  <script src="scenario-etf.js" defer></script>
+  <script src="scenario-revenue.js" defer></script>
+  <script src="scenario-dividend.js" defer></script>
+  <script src="scenario-calculators.js" defer></script>
+  <script src="trade-preview-model.js" defer></script>
+  <script src="trade-preview.js" defer></script>
+  <script src="rebalance-model.js" defer></script>
+  <script src="rebalance.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-brand" viewBox="0 0 24 24"><path d="M5 17.5 9.5 6.5l5 11 4.5-11M4 17.5h3.1m9.8-11H20" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M20 7V5a2 2 0 0 0-2-2L5 6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5m17 5h-5a2 2 0 0 0 0 4h5m-5-2h.01"/></symbol>
+    <symbol id="icon-discover" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.7 8.3-2.1 5.3-5.3 2.1 2.1-5.3 5.3-2.1Z"/></symbol>
+    <symbol id="icon-trend" viewBox="0 0 24 24"><path d="m3 17 5.4-5.4 4 4L21 7m-5.7 0H21v5.7"/></symbol>
+    <symbol id="icon-trades" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4m5 4H5m4-4-4 4 4 4"/></symbol>
+    <symbol id="icon-news" viewBox="0 0 24 24"><path d="M4 6h2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v1H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4m2-13h6m-6 4h6m-6 4h4"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="m10 3-.6 2.1-1.8 1L5.5 5.6l-2 3.5L5 10.7v2.2l-1.5 1.6 2 3.5 2.1-.5 1.8 1L10 21h4l.6-2.3 1.8-1 2.1.5 2-3.5-1.5-1.6v-2.2l1.5-1.6-2-3.5-2.1.5-1.8-1L14 3z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-13.7-5.6L4 8m0 0V3m0 5h5m-5 5a8 8 0 0 0 13.7 5.6L20 16m0 0v5m0-5h-5"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></symbol>
+    <symbol id="icon-bars" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16m-12-3v-3m4 3V9m4 7v-5m4 5V6"/></symbol>
+    <symbol id="icon-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.4"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="icon-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13a22 22 0 0 0 18 0m-9 0v2"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></symbol>
+    <symbol id="icon-calculator" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7m-7 4.5h.1m3.4 0h.1m3.4 0h.1m-7.1 4.5h.1m3.4 0h.1m3.4 0h.1"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9m7 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m14 7 3 3M5 19l4-.8L20 7.1a1 1 0 0 0 0-1.4l-1.7-1.7a1 1 0 0 0-1.4 0L5.8 15z"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M4 4h4l12 16h-4L4 4zm15 0L5 20"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <aside class="sidebar" aria-label="Workspace navigation">
+    <a class="brand" href="#overview" aria-label="Northline overview">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-brand"/></svg></span>
+      <span class="brand-name">Northline</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <p class="nav-label">Workspace</p>
+      <a class="nav-link" href="#overview" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#icon-overview"/></svg><span class="nav-text">Overview</span></a>
+      <a class="nav-link" href="#holdings"><svg class="icon" aria-hidden="true"><use href="#icon-wallet"/></svg><span class="nav-text">Holdings</span></a>
+      <a class="nav-link" href="#discover"><svg class="icon" aria-hidden="true"><use href="#icon-discover"/></svg><span class="nav-text">Discover</span></a>
+      <a class="nav-link" href="#markets"><svg class="icon" aria-hidden="true"><use href="#icon-trend"/></svg><span class="nav-text">Markets</span></a>
+      <a class="nav-link" href="#calculators"><svg class="icon" aria-hidden="true"><use href="#icon-calculator"/></svg><span class="nav-text">Tools</span></a>
+      <a class="nav-link" href="#accounting"><svg class="icon" aria-hidden="true"><use href="#icon-trades"/></svg><span class="nav-text">Accounting</span></a>
+      <a class="nav-link" href="#news"><svg class="icon" aria-hidden="true"><use href="#icon-news"/></svg><span class="nav-text">News &amp; X</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a class="nav-link" href="#settings"><svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg><span class="nav-text">Settings</span></a>
+      <div class="sidebar-note"><span class="status-dot is-live" aria-hidden="true"></span><span>Local workspace</span></div>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <a class="mobile-brand" href="#overview" aria-label="Northline overview"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-brand"/></svg></span><span>Northline</span></a>
+      <div class="breadcrumb" aria-label="Current page">
+        <span class="breadcrumb-parent">Portfolio</span>
+        <svg class="icon breadcrumb-divider" aria-hidden="true"><use href="#icon-chevron"/></svg>
+        <strong>Overview</strong>
+      </div>
+      <div class="top-actions">
+        <span class="data-badge"><span class="status-dot" id="status-dot" aria-hidden="true"></span><span id="status-label" aria-live="polite">Checking sources</span></span>
+        <button class="icon-button" id="header-refresh" type="button" data-action="refresh" aria-label="Refresh market data" title="Refresh market data"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg></button>
+        <a class="avatar" href="#settings" aria-label="Open settings" title="Settings"><svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg></a>
+      </div>
+    </header>
+
+    <main id="main-content" class="dashboard" tabindex="-1">
+      <p class="data-note" id="data-note" role="status"></p>
+
+      <section id="overview" data-page="Overview" aria-labelledby="overview-title" tabindex="-1">
+        <header class="page-heading">
+          <div>
+            <h1 id="overview-title">Portfolio overview</h1>
+            <p>US stocks and digital assets <span aria-hidden="true"> · </span><span id="portfolio-summary">USD</span><span class="heading-separator" aria-hidden="true"> · </span><span id="demo-label">Demo data</span></p>
+          </div>
+          <div class="page-actions">
+            <button class="button secondary-main" data-action="offline" type="button" aria-label="Download offline dashboard"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><span class="action-label">Download offline</span></button>
+            <button class="button secondary-main" data-action="import" type="button" aria-label="Import CSV"><svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg><span class="action-label">Import CSV</span></button>
+            <a class="button discover-link" href="#discover"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>Find an asset</a>
+            <a class="button secondary-main" href="#performance" aria-label="Open portfolio chart"><svg class="icon" aria-hidden="true"><use href="#icon-bars"/></svg><span class="action-label">Performance</span></a>
+            <button class="button button-primary" data-action="add-transaction" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg><span>Add transaction</span></button>
+          </div>
+        </header>
+        <section class="metrics-grid" aria-label="Portfolio metrics">
+          <article class="card metric metric-highlight">
+            <div class="metric-top"><p class="metric-label">Cost basis</p><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg></span></div>
+            <p class="metric-value" id="metric-cost">—</p>
+            <p class="metric-caption">Invested in open positions</p>
+          </article>
+          <article class="card metric">
+            <div class="metric-top"><p class="metric-label">Unrealized gain</p><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#icon-bars"/></svg></span></div>
+            <p class="metric-value" id="metric-pnl">—</p>
+            <p class="metric-caption">Open positions versus cost basis</p>
+          </article>
+          <article class="card metric">
+            <div class="metric-top"><p class="metric-label">Cash balance</p><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cash"/></svg></span></div>
+            <p class="metric-value" id="metric-cash">—</p>
+            <p class="metric-caption">In your reporting currency</p>
+          </article>
+          <article class="card metric">
+            <div class="metric-top"><p class="metric-label">Open positions</p><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#icon-briefcase"/></svg></span></div>
+            <p class="metric-value" id="metric-positions">—</p>
+            <p class="metric-caption">From recorded transactions</p>
+          </article>
+        </section>
+
+        <div class="command-grid">
+          <div class="command-center">
+            <div class="network-map">
+              <div class="network-stage">
+                <div class="network-art" aria-hidden="true"></div>
+                <nav class="network-nav" aria-label="Market network navigation">
+                  <a class="network-node network-node-holdings" href="#holdings">Holdings</a>
+                  <a class="network-node network-node-markets" href="#markets">Market watch</a>
+                  <a class="network-node network-node-discover" href="#discover">Discover</a>
+                  <a class="network-node network-node-social" href="#social" aria-label="X accounts">X</a>
+                  <a class="network-node network-node-news" href="#news">News</a>
+                  <a class="network-node network-node-options" href="#options-calculator">Black–Scholes</a>
+                  <a class="network-node network-node-compound" href="#compound-calculator">Compound interest</a>
+                  <a class="network-node network-node-performance" href="#performance">Portfolio chart</a>
+                </nav>
+              </div>
+            </div>
+          </div>
+
+          <div class="command-right">
+            <section class="card market-card console-market-card" aria-labelledby="overview-market-title">
+              <header class="card-header"><h2 class="card-title" id="overview-market-title">Market watch</h2></header>
+              <ul class="console-watchlist" id="overview-watchlist" aria-label="Watchlist preview"></ul>
+              <footer class="market-footer"><a class="text-button" href="#markets">Open market watch</a></footer>
+            </section>
+            <section class="card console-activity-card" aria-labelledby="overview-activity-title">
+              <header class="card-header"><h2 class="card-title" id="overview-activity-title">Recent activity</h2></header>
+              <ul class="console-activity-list" id="overview-activity" aria-label="Recent portfolio transactions"></ul>
+              <footer class="market-footer"><a class="text-button" href="#accounting">Open ledger</a></footer>
+            </section>
+          </div>
+
+          <div class="command-left">
+            <section class="card allocation-card" aria-labelledby="allocation-title">
+              <header class="card-header">
+                <div><h2 class="card-title" id="allocation-title">Allocation</h2><p class="card-subtitle">By asset class</p></div>
+              </header>
+              <div class="allocation-content">
+                <div class="allocation-graphic">
+                  <div class="allocation-ring" id="allocation-ring" aria-hidden="true"></div>
+                  <div class="allocation-center"><span>Invested value</span><strong id="allocation-total">—</strong></div>
+                </div>
+                <ul class="allocation-list" id="allocation-legend" aria-label="Allocation breakdown"></ul>
+              </div>
+              <footer class="allocation-footer">
+                <a class="text-button" href="#holdings">View holdings</a>
+              </footer>
+            </section>
+            <section class="card console-positions-card" aria-labelledby="overview-positions-title">
+              <header class="card-header">
+                <div><h2 class="card-title" id="overview-positions-title">Largest positions</h2><p class="card-subtitle">Share of priced holdings</p></div>
+              </header>
+              <ul class="console-positions-list" id="overview-positions" aria-label="Largest priced positions"></ul>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="performance" class="content-section" data-page="Performance" data-parent="overview" hidden aria-labelledby="performance-title" tabindex="-1">
+        <header class="page-heading">
+          <div><h1 id="performance-title">Portfolio performance</h1></div>
+          <nav class="page-actions page-subnav" aria-label="Portfolio pages"><a class="button" href="#overview">Overview</a><a class="button" href="#holdings">Holdings</a></nav>
+        </header>
+        <div class="page-main">
+          <dl class="performance-stats" aria-label="Portfolio performance figures">
+            <div class="card performance-stat performance-stat-primary"><dt>Current portfolio value</dt><dd><span class="performance-stat-number" id="portfolio-value">—</span><small class="performance-stat-note" id="performance-value-note"></small></dd></div>
+            <div class="card performance-stat"><dt>Net deposits</dt><dd><span class="performance-stat-number" id="performance-net-deposits">—</span><small class="performance-stat-note">All recorded deposits less withdrawals</small></dd></div>
+            <div class="card performance-stat"><dt>Investment gain</dt><dd><span class="performance-stat-number" id="performance-gain">—</span><small class="performance-stat-note" id="performance-gain-note"></small></dd></div>
+            <div class="card performance-stat"><dt>Time-weighted return</dt><dd><span class="performance-stat-number" id="performance-twr">—</span><small class="performance-stat-note">Selected period</small></dd></div>
+          </dl>
+          <section class="card performance-card" aria-labelledby="performance-chart-title">
+            <header class="card-header">
+              <div><h2 class="card-title" id="performance-chart-title">Portfolio value history</h2><p class="card-subtitle" id="period-label">Selected period</p></div>
+              <div class="performance-chart-actions">
+                <div class="chart-controls" role="group" aria-label="Performance time range">
+                  <button type="button" data-range="1D" aria-pressed="false">1D</button>
+                  <button type="button" data-range="1W" aria-pressed="false">1W</button>
+                  <button type="button" data-range="1M" aria-pressed="true">1M</button>
+                  <button type="button" data-range="3M" aria-pressed="false">3M</button>
+                  <button type="button" data-range="1Y" aria-pressed="false">1Y</button>
+                  <button type="button" data-range="ALL" aria-pressed="false">All</button>
+                </div>
+                <button class="button" type="button" id="performance-refresh-history" data-action="refresh-history"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg>Refresh history</button>
+              </div>
+            </header>
+            <p class="performance-coverage" id="performance-coverage" role="status"></p>
+            <div class="chart-frame" id="portfolio-chart" aria-label="Portfolio value over time"></div>
+            <footer class="chart-footer"><span class="chart-key" id="valuation-note">Portfolio value</span><span id="last-sync">Awaiting market data</span></footer>
+          </section>
+          <div class="card performance-benchmark-row" id="performance-benchmark-row" hidden>
+            <div><p class="performance-benchmark-label">Benchmark</p><p class="performance-benchmark-value" id="performance-benchmark">—</p></div>
+            <p class="performance-benchmark-note" id="benchmark-note"></p>
+          </div>
+          <details class="performance-methodology">
+            <summary>How performance is calculated</summary>
+            <p>History runs through the last completed UTC day. For date-only records, deposits and withdrawals occur at the end of the day. The first funded day uses the funding as its starting value. Buys, sells, dividends, and fees affect value within the portfolio.</p>
+            <p>Missing prices, exchange rates, or unresolved changes in share count leave gaps. The return compounds only across a complete selected period.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="holdings" data-page="Holdings" hidden aria-labelledby="holdings-title" tabindex="-1">
+        <header class="page-heading">
+          <div><h1 id="holdings-title">Holdings</h1></div>
+          <div class="page-actions"><a class="button" href="#rebalance">Rebalance</a><a class="button" href="#trade-preview">Trade preview</a><button class="button" type="button" data-action="import"><svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg>Import CSV</button><button class="button button-primary" type="button" data-action="add-transaction"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>Add transaction</button></div>
+        </header>
+        <div class="page-main">
+          <section class="card holdings-card workspace-panel">
+            <header class="card-header">
+              <div><h2 class="card-title">Open positions</h2><p class="card-subtitle" id="holding-count"></p></div>
+              <div class="table-tools">
+                <button class="button button-plain sample-removal" type="button" id="clear-demo-holdings" data-action="clear-demo" hidden>Clear demo holdings</button>
+                <label class="field-search" for="asset-search"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span class="sr-only">Search holdings</span><input type="search" id="asset-search" placeholder="Search holdings" autocomplete="off"></label>
+                <div class="holdings-filters" role="group" aria-label="Filter holdings">
+                  <button type="button" data-asset-filter="all" aria-pressed="true">All</button>
+                  <button type="button" data-asset-filter="stock" aria-pressed="false">Stocks</button>
+                  <button type="button" data-asset-filter="etf" aria-pressed="false">ETFs</button>
+                  <button type="button" data-asset-filter="crypto" aria-pressed="false">Crypto</button>
+                  <button type="button" data-asset-filter="memecoin" aria-pressed="false">Memecoins</button>
+                </div>
+              </div>
+            </header>
+            <div class="table-scroll" role="region" aria-label="Portfolio holdings" tabindex="0">
+              <table class="holdings-table">
+                <thead><tr><th scope="col">Asset</th><th scope="col">Quantity</th><th scope="col">Price</th><th scope="col">Value</th><th scope="col">Return</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+                <tbody id="holdings-body"></tbody>
+              </table>
+            </div>
+            <p class="empty-state" id="holdings-empty" hidden>No positions match your view.</p>
+          </section>
+        </div>
+      </section>
+
+      <section id="trade-preview" data-page="Trade preview" data-parent="holdings" hidden aria-labelledby="trade-preview-title" tabindex="-1">
+        <header class="page-heading">
+          <div>
+            <h1 id="trade-preview-title">Portfolio Trade Preview</h1>
+            <p>See how one buy or sell changes your allocation, cash, and downside.</p>
+          </div>
+          <nav class="page-actions page-subnav" aria-label="Portfolio">
+            <a class="button" href="#holdings">Holdings</a>
+            <a class="button" href="#accounting">Accounting</a>
+          </nav>
+        </header>
+        <div class="page-main" id="trade-preview-content"></div>
+      </section>
+
+      <section id="rebalance" data-page="Rebalance" data-parent="holdings" hidden aria-labelledby="rebalance-title" tabindex="-1">
+        <header class="page-heading">
+          <div>
+            <h1 id="rebalance-title">Contribution Rebalancing</h1>
+            <p>Put a new deposit toward the portfolio weights you want.</p>
+          </div>
+          <nav class="page-actions page-subnav" aria-label="Portfolio">
+            <a class="button" href="#holdings">Holdings</a>
+            <a class="button" href="#trade-preview">Trade preview</a>
+          </nav>
+        </header>
+        <div class="page-main" id="rebalance-content"></div>
+      </section>
+
+      <section id="discover" data-page="Discover" hidden aria-labelledby="discovery-title" tabindex="-1">
+        <header class="page-heading">
+          <div><h1 id="discovery-title">Discover assets</h1><p>Find an asset to watch or add to your portfolio.</p></div>
+          <div class="page-actions"><button class="button discovery-refresh" type="button" id="asset-discovery-refresh"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg>Refresh directory</button></div>
+        </header>
+        <div class="page-main">
+          <div class="card discovery-card workspace-panel">
+            <div class="discovery-tools">
+              <div class="chart-controls discovery-tabs" role="group" aria-label="Asset directory">
+                <button type="button" data-discovery-type="us" aria-pressed="true">US listings</button>
+                <button type="button" data-discovery-type="crypto" aria-pressed="false">Crypto</button>
+                <button type="button" data-discovery-type="memecoins" aria-pressed="false">Memecoins</button>
+              </div>
+              <label class="field-search discovery-search" for="asset-discovery-query"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span class="sr-only">Search asset directory</span><input type="search" id="asset-discovery-query" placeholder="Search by ticker or company" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="asset-discovery-note"></label>
+            </div>
+            <div class="discovery-options">
+              <div class="holdings-filters" id="asset-discovery-filter" role="group" aria-label="Filter US listings">
+                <button type="button" data-discovery-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-discovery-filter="stock" aria-pressed="false">Stocks</button>
+                <button type="button" data-discovery-filter="etf" aria-pressed="false">ETFs</button>
+                <button type="button" data-discovery-filter="other" aria-pressed="false">Other listings</button>
+              </div>
+              <p class="discovery-note" id="asset-discovery-note">US exchange listings</p>
+            </div>
+            <p class="discovery-status" id="asset-discovery-status" role="status">Enter a ticker or company name to search US listings.</p>
+            <ul class="discovery-results" id="asset-discovery-results" aria-label="Asset directory results"></ul>
+            <footer class="discovery-footer">
+              <button class="text-button" type="button" data-action="add-watch">Enter manually</button>
+              <button class="button" type="button" id="asset-discovery-more" hidden>Show more results</button>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+      <section id="markets" class="content-section" data-page="Markets" hidden aria-labelledby="markets-title" tabindex="-1">
+        <header class="page-heading">
+          <div><h1 id="markets-title">Market watch</h1><p>Your watchlist and benchmarks.</p></div>
+          <div class="page-actions">
+            <a class="button" href="#discover"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>Find an asset</a>
+            <button class="button" type="button" data-action="refresh-prices" aria-label="Refresh prices"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg><span data-refresh-label>Refresh prices</span></button>
+            <button class="button button-primary" type="button" data-action="add-watch"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>Add manually</button>
+          </div>
+        </header>
+        <div class="page-main">
+          <div class="card market-card">
+            <p class="market-session"><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg><span>US session</span><span aria-hidden="true">·</span><span id="us-market-state" aria-live="polite">Schedule pending</span></p>
+            <p class="quote-meta" id="market-alpaca-status" role="status"></p>
+            <ul class="market-list" id="market-list" aria-label="Watchlist prices"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="calculators" data-page="Tools" hidden aria-labelledby="calculators-title" tabindex="-1">
+        <header class="page-heading">
+          <div><h1 id="calculators-title">Calculators</h1></div>
+        </header>
+        <div class="page-main tools-grid">
+          <a class="card tool-link" href="#scenario-event">
+            <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trend"/></svg></span>
+            <div><h2 class="card-title">Event Break-Even Probability</h2><p class="card-subtitle">Find the success probability needed for a catalyst trade to break even.</p></div>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </a>
+          <a class="card tool-link" href="#scenario-runway">
+            <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cash"/></svg></span>
+            <div><h2 class="card-title">Cash Runway and Dilution</h2><p class="card-subtitle">Estimate cash runway and compare the dilution from different issue prices.</p></div>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </a>
+          <a class="card tool-link" href="#scenario-token">
+            <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg></span>
+            <div><h2 class="card-title">Token Unlock and Price Scenarios</h2><p class="card-subtitle">Model circulating supply and the price implied by future market caps.</p></div>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </a>
+          <a class="card tool-link" href="#scenario-nok">
+            <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trades"/></svg></span>
+            <div><h2 class="card-title">NOK Trade Break-Even</h2><p class="card-subtitle">Find the sale price that recovers your NOK entry cost under different FX assumptions.</p></div>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </a>
+          <a class="card tool-link" href="#scenario-etf">
+            <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg></span>
+            <div><h2 class="card-title">ETF Switching Break-Even</h2><p class="card-subtitle">See how long fund fee savings take to recover switching costs.</p></div>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </a>
+          <a class="card tool-link" href="#scenario-revenue">
+            <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-bars"/></svg></span>
+            <div><h2 class="card-title">Revenue-to-Share-Price Scenarios</h2><p class="card-subtitle">Translate growth, margins, and valuation assumptions into implied share prices.</p></div>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </a>
+          <a class="card tool-link" href="#scenario-dividend">
+            <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-wallet"/></svg></span>
+            <div><h2 class="card-title">Dividend Income Planner</h2><p class="card-subtitle">Project monthly dividend income and see what selected cuts would do.</p></div>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </a>
+          <a class="card tool-link" href="#options-calculator">
+            <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-calculator"/></svg></span>
+            <div><h2 class="card-title">Black–Scholes options</h2><p class="card-subtitle">Estimate European call and put values.</p></div>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </a>
+          <a class="card tool-link" href="#compound-calculator">
+            <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trend"/></svg></span>
+            <div><h2 class="card-title">Compound interest</h2><p class="card-subtitle">Project growth with recurring contributions.</p></div>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section id="scenario-calculator" data-page="Scenario calculator" data-parent="calculators" hidden aria-labelledby="scenario-title" tabindex="-1">
+        <header class="page-heading">
+          <div>
+            <h1 id="scenario-title">Scenario calculator</h1>
+            <p data-scenario-description></p>
+          </div>
+          <nav class="page-actions page-subnav" aria-label="Calculators">
+            <a class="button" href="#calculators">All calculators</a>
+          </nav>
+        </header>
+        <div class="page-main" id="scenario-content"></div>
+      </section>
+
+      <section id="options-calculator" data-page="Black–Scholes" data-parent="calculators" hidden aria-labelledby="options-calculator-title" tabindex="-1">
+        <header class="page-heading">
+          <div><h1 id="options-calculator-title">Black–Scholes options</h1></div>
+          <nav class="page-actions page-subnav" aria-label="Calculators">
+            <a class="button" href="#calculators">All calculators</a>
+            <a class="button" href="#options-calculator">Black–Scholes</a>
+            <a class="button" href="#compound-calculator">Compound interest</a>
+          </nav>
+        </header>
+        <div class="page-main">
+          <div class="card calculator-card"><div class="calculator-content" id="options-calculator-content"></div></div>
+        </div>
+      </section>
+
+      <section id="compound-calculator" data-page="Compound interest" data-parent="calculators" hidden aria-labelledby="compound-calculator-title" tabindex="-1">
+        <header class="page-heading">
+          <div><h1 id="compound-calculator-title">Compound interest</h1></div>
+          <nav class="page-actions page-subnav" aria-label="Calculators">
+            <a class="button" href="#calculators">All calculators</a>
+            <a class="button" href="#options-calculator">Black–Scholes</a>
+            <a class="button" href="#compound-calculator">Compound interest</a>
+          </nav>
+        </header>
+        <div class="page-main">
+          <div class="card calculator-card"><div class="calculator-content" id="compound-calculator-content"></div></div>
+        </div>
+      </section>
+
+      <section id="accounting" data-page="Accounting" hidden aria-labelledby="accounting-title" tabindex="-1">
+        <header class="page-heading">
+          <div><h1 id="accounting-title">Accounting</h1></div>
+          <div class="page-actions">
+            <button class="button" type="button" data-action="export"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Export CSV</button>
+            <button class="button" type="button" data-action="add-transaction" data-value="deposit">Deposit</button>
+            <button class="button" type="button" data-action="add-transaction" data-value="withdrawal">Withdraw</button>
+            <button class="button button-primary" type="button" data-action="add-transaction"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>Add transaction</button>
+          </div>
+        </header>
+        <div class="page-main">
+          <section class="card accounting-panel workspace-panel" aria-labelledby="accounting-ledger-title">
+            <header class="card-header">
+              <div class="accounting-summary"><h2 class="card-title" id="accounting-ledger-title">Ledger</h2><p class="card-subtitle" id="accounting-count" aria-live="polite"></p></div>
+              <div class="accounting-filters">
+                <label class="form-field accounting-filter" for="accounting-filter">Transaction type
+                  <select id="accounting-filter">
+                    <option value="all">All transactions</option>
+                    <option value="deposit">Deposits</option>
+                    <option value="withdrawal">Withdrawals</option>
+                    <option value="trades">Trades</option>
+                    <option value="purchases">Purchases</option>
+                    <option value="other">Other transactions</option>
+                  </select>
+                </label>
+                <label class="field-search" for="accounting-search"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span class="sr-only">Search ledger</span><input id="accounting-search" type="search" placeholder="Search ledger" autocomplete="off"></label>
+              </div>
+            </header>
+            <p class="accounting-scroll-hint">Scroll sideways for amounts and actions.</p>
+            <div class="table-scroll accounting-scroll" role="region" aria-label="Accounting ledger entries" tabindex="0">
+              <table class="holdings-table accounting-table">
+                <thead><tr>
+                  <th scope="col">Date</th><th scope="col">Type</th><th scope="col">Asset / currency</th>
+                  <th scope="col">Qty</th><th scope="col">Unit price</th><th scope="col">Gross amount</th>
+                  <th scope="col">Fees</th><th scope="col">Cash change</th><th scope="col">Realized P/L</th><th scope="col">Actions</th>
+                </tr></thead>
+                <tbody id="accounting-body"></tbody>
+              </table>
+            </div>
+            <p class="empty-state" id="accounting-empty" hidden>Your transactions will appear here.</p>
+            <footer class="accounting-pager" role="group" aria-label="Ledger pagination">
+              <button class="button" type="button" id="accounting-prev" data-action="accounting-prev" disabled>Previous</button>
+              <span id="accounting-page" aria-live="polite">Page 1 of 1</span>
+              <button class="button" type="button" id="accounting-next" data-action="accounting-next" disabled>Next</button>
+            </footer>
+          </section>
+        </div>
+      </section>
+
+      <section id="news" data-page="News" hidden aria-labelledby="news-title" tabindex="-1">
+        <header class="page-heading">
+          <div><h1 id="news-title">US market news</h1></div>
+          <nav class="page-actions page-subnav" aria-label="News pages">
+            <a class="button" href="#news">Market news</a>
+            <a class="button" href="#social">X accounts</a>
+          </nav>
+        </header>
+        <div class="page-main">
+          <section class="card feed-card workspace-panel">
+            <header class="card-header">
+              <div><h2 class="card-title">Headlines and filings</h2><p class="card-subtitle" id="feed-status" aria-live="polite">Regulators, economic releases, and publisher feeds</p></div>
+              <button class="icon-button" data-action="refresh-news" type="button" aria-label="Refresh news feeds" title="Refresh news feeds"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg></button>
+            </header>
+            <div class="news-tabs">
+              <div class="chart-controls" role="group" aria-label="News view">
+                <button type="button" data-news-tab="headlines" aria-pressed="true">Headlines</button>
+                <button type="button" data-news-tab="filings" aria-pressed="false">SEC filings</button>
+              </div>
+            </div>
+            <ul class="feed-list" id="news-list"></ul>
+            <footer class="card-more"><button class="text-button" data-action="news-more" type="button" hidden>Show more</button></footer>
+          </section>
+        </div>
+      </section>
+
+      <section id="social" data-page="X accounts" data-parent="news" hidden aria-labelledby="social-title" tabindex="-1">
+        <header class="page-heading">
+          <div><h1 id="social-title">X accounts</h1></div>
+          <nav class="page-actions page-subnav" aria-label="News pages">
+            <a class="button" href="#news">Market news</a>
+            <a class="button" href="#social">X accounts</a>
+          </nav>
+        </header>
+        <div class="page-main">
+          <section class="card feed-card workspace-panel">
+            <header class="card-header">
+              <div><h2 class="card-title">Tracked accounts</h2><p class="card-subtitle">Profiles you follow</p></div>
+              <a class="icon-button" href="#settings" data-settings-focus="x" aria-label="Manage tracked X accounts" title="Manage tracked accounts"><svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg></a>
+            </header>
+            <ul class="feed-list" id="x-list"></ul>
+          </section>
+        </div>
+      </section>
+
+      <section id="settings" class="content-section" data-page="Settings" hidden aria-labelledby="settings-title" tabindex="-1">
+        <header class="page-heading">
+          <div><h1 id="settings-title">Settings</h1><p>Manage pricing and feed sources.</p></div>
+        </header>
+        <div class="page-main">
+          <form class="card settings-panel workspace-panel" id="settings-form" method="dialog">
+            <div class="settings-body">
+              <p class="field-error" id="settings-error" role="alert" hidden></p>
+              <fieldset class="settings-group form-grid">
+                <legend>Portfolio and pricing</legend>
+                <label class="form-field form-field-wide">Reporting currency<select name="baseCurrency"><option>USD</option><option>NOK</option><option>EUR</option><option>GBP</option><option>SEK</option><option>DKK</option><option>CHF</option><option>CAD</option><option>AUD</option><option>JPY</option></select></label>
+                <p class="form-hint form-field-wide" id="alpaca-key-hint">Alpaca Basic paper keys are optional. Enter both values to enable IEX, delayed consolidated data when available, and dated US closes. Saved keys stay in this tab’s session, including reloads. Alpaca data uses the hosted dashboard or Northline’s local app server.</p>
+                <label class="form-field" for="alpaca-key">Alpaca paper API key ID<input id="alpaca-key" name="alpacaKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="alpaca-key-hint"></label>
+                <label class="form-field" for="alpaca-secret">Alpaca paper API secret<input id="alpaca-secret" name="alpacaSecret" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="alpaca-key-hint"></label>
+                <div class="form-field-wide">
+                  <div class="settings-actions" role="group" aria-label="Alpaca keys">
+                    <button class="button button-primary" type="button" data-action="save-alpaca">Save Alpaca keys</button>
+                    <button class="button button-plain" type="button" data-action="clear-alpaca" hidden>Clear keys</button>
+                  </div>
+                  <p class="form-hint" id="alpaca-key-status" role="status"></p>
+                  <p class="form-hint" id="alpaca-price-status" role="status"></p>
+                  <p class="field-error" id="alpaca-key-error" role="alert" hidden></p>
+                </div>
+                <label class="form-field form-field-wide">EODHD API key<input name="eodhdKey" type="password" autocomplete="off"><small>Optional free-tier closing prices for supported stocks and ETFs. Session only.</small></label>
+                <label class="form-check form-field-wide"><input name="autoRefresh" type="checkbox"><span>Auto-refresh prices and headlines while open</span></label>
+              </fieldset>
+              <fieldset class="settings-group form-grid">
+                <legend>News sources</legend>
+                <label class="form-check"><input name="newsSources" value="sec" type="checkbox" checked><span>SEC press releases</span></label>
+                <label class="form-check"><input name="newsSources" value="fed" type="checkbox" checked><span>Federal Reserve</span></label>
+                <label class="form-check"><input name="newsSources" value="e24" type="checkbox"><span>E24</span></label>
+                <label class="form-check"><input name="newsSources" value="globenewswire" type="checkbox"><span>GlobeNewswire</span></label>
+                <label class="form-field form-field-wide">Custom RSS feeds<textarea name="feeds" rows="2" placeholder="https://example.com/feed.xml"></textarea><small>Enter one HTTPS feed URL per line. Feeds must allow access from your browser.</small></label>
+              </fieldset>
+              <fieldset class="settings-group form-grid">
+                <legend>Social</legend>
+                <label class="form-field form-field-wide">X accounts and Lists<textarea name="xHandles" rows="2" placeholder="@handle"></textarea><small>Enter one public handle or public List URL per line.</small></label>
+              </fieldset>
+              <div class="settings-actions" role="group" aria-label="Portfolio data">
+                <button class="button" data-action="offline" type="button">Download offline</button>
+                <button class="button" data-action="backup-import" type="button">Import backup</button>
+                <button class="button" data-action="backup-export" type="button">Export backup</button>
+                <button class="button" data-action="set-fx" type="button">Set exchange rate</button>
+                <button class="button" data-action="new-portfolio" type="button">New portfolio</button>
+                <button class="button" data-action="load-demo" type="button">Load demo</button>
+              </div>
+            </div>
+            <footer class="settings-footer"><button class="button button-primary" type="submit">Save settings</button></footer>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="asset-dialog" aria-labelledby="asset-dialog-title">
+    <form id="asset-form">
+      <header class="dialog-heading"><div><h2 id="asset-dialog-title">Add transaction</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></header>
+      <div class="dialog-body">
+        <p class="field-error" id="asset-form-error" role="alert" hidden></p>
+        <div class="form-grid">
+          <label class="form-field">Transaction type<select name="type" autofocus><option value="buy">Buy</option><option value="sell">Sell</option><option value="opening">Opening holding</option><option value="deposit">Cash deposit</option><option value="withdrawal">Cash withdrawal</option><option value="dividend">Dividend</option><option value="fee">Fee</option></select></label>
+          <label class="form-field">Date<input name="date" type="date" required></label>
+          <label class="form-field" data-asset-field>Ticker symbol<input name="symbol" type="text" placeholder="AAPL"></label>
+          <label class="form-field" data-asset-field>Asset name<input name="name" type="text" placeholder="Apple"></label>
+          <label class="form-field" data-asset-field>Asset class<select name="assetClass"><optgroup label="Equities"><option value="stock">Stock</option><option value="etf">ETF</option></optgroup><optgroup label="Digital assets"><option value="crypto">Crypto</option><option value="memecoin">Memecoin</option></optgroup><optgroup label="Other holdings"><option value="bond">Bond</option><option value="fund">Fund</option></optgroup></select></label>
+          <label class="form-field">Currency<input name="currency" type="text" maxlength="3" value="USD" autocomplete="off" required></label>
+          <label class="form-field" data-asset-field>Quantity<input name="quantity" type="number" min="0" step="any" placeholder="0"></label>
+          <label class="form-field" data-asset-field>Price per unit<input name="price" type="number" min="0" step="any" placeholder="0.00"></label>
+          <p class="form-hint form-field-wide" data-asset-field data-bond-field hidden>For bonds, enter total face value as quantity and price per unit of face value. Use 0.985 for a 98.5% quote.</p>
+          <label class="form-field" data-amount-field hidden>Cash amount<input name="amount" type="number" min="0" step="any" placeholder="0.00"></label>
+          <label class="form-field">Fees<input name="fees" type="number" min="0" step="any" placeholder="0.00"></label>
+          <label class="form-field" data-asset-field>Market<input name="market" type="text" placeholder="NASDAQ"></label>
+          <label class="form-field form-field-wide" data-asset-field>Provider symbol<input name="providerSymbol" type="text" placeholder="AAPL"><small>Optional. US stocks use a ticker like AAPL with Alpaca or AAPL.US with EODHD.</small></label>
+          <label class="form-field" data-dex-field hidden>Chain<input name="chain" type="text" placeholder="solana"></label>
+          <label class="form-field" data-dex-field hidden>Token contract address<input name="address" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        </div>
+      </div>
+      <footer class="dialog-actions"><button class="button button-danger" type="button" data-action="delete-transaction" hidden>Delete transaction</button><button class="button button-plain" type="button" data-close-dialog>Cancel</button><button class="button button-primary" type="submit">Save transaction</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="close-trade-dialog" aria-labelledby="close-trade-title" aria-describedby="close-trade-asset">
+    <form id="close-trade-form">
+      <header class="dialog-heading">
+        <div><h2 id="close-trade-title">Close trade</h2><p id="close-trade-asset"></p></div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </header>
+      <div class="dialog-body">
+        <p class="field-error" id="close-trade-error" role="alert" hidden></p>
+        <div class="form-grid close-trade-fields" data-close-fields>
+          <div class="close-trade-summary form-field-wide">
+            <p>Available quantity <strong id="close-trade-available">—</strong></p>
+            <p>Average recorded purchase price <strong id="close-trade-buy">—</strong></p>
+            <button class="text-button" type="button" data-action="review-purchases">Review purchase entries</button>
+          </div>
+          <label class="form-field" for="close-trade-date">Sale date<input name="date" id="close-trade-date" type="date" required></label>
+          <label class="form-field" for="close-trade-quantity">Quantity to sell<input name="quantity" id="close-trade-quantity" type="number" min="0" step="any" required></label>
+          <label class="form-field" for="close-trade-price">Sale price per unit<input name="price" id="close-trade-price" type="number" min="0" step="any" required autofocus></label>
+          <label class="form-field" for="close-trade-fees">Fees<input name="fees" id="close-trade-fees" type="number" min="0" step="any" placeholder="Optional"></label>
+        </div>
+        <section class="close-trade-review" data-close-review hidden aria-labelledby="close-review-title">
+          <h3 id="close-review-title" tabindex="-1">Review sale</h3>
+          <dl class="close-trade-review-grid">
+            <div class="close-trade-review-item"><dt>Sale date</dt><dd id="close-review-date">—</dd></div>
+            <div class="close-trade-review-item"><dt>Quantity to sell</dt><dd id="close-review-quantity">—</dd></div>
+            <div class="close-trade-review-item"><dt>Average purchase price</dt><dd id="close-review-buy">—</dd></div>
+            <div class="close-trade-review-item"><dt>Cost basis for this sale</dt><dd id="close-review-cost">—</dd></div>
+            <div class="close-trade-review-item"><dt>Sale price per unit</dt><dd id="close-review-price">—</dd></div>
+            <div class="close-trade-review-item"><dt>Gross amount</dt><dd id="close-review-gross">—</dd></div>
+            <div class="close-trade-review-item"><dt>Fees</dt><dd id="close-review-fees">—</dd></div>
+            <div class="close-trade-review-item"><dt>Net proceeds</dt><dd id="close-review-proceeds">—</dd></div>
+            <div class="close-trade-review-item"><dt>Estimated realized P/L</dt><dd id="close-review-pnl">—</dd></div>
+          </dl>
+        </section>
+      </div>
+      <footer class="dialog-actions">
+        <button class="button button-plain" type="button" data-close-dialog>Cancel</button>
+        <button class="button" type="button" data-action="close-trade-back" hidden>Back</button>
+        <button class="button button-primary" type="submit" id="close-trade-submit">Review sale</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="watch-dialog" aria-labelledby="watch-dialog-title">
+    <form id="watch-form">
+      <header class="dialog-heading"><div><h2 id="watch-dialog-title">Add to market watch</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></header>
+      <div class="dialog-body">
+        <p class="field-error" id="watch-error" role="alert" hidden></p>
+        <div class="form-grid">
+          <label class="form-field">Ticker symbol<input name="symbol" type="text" placeholder="SPY" required autofocus></label>
+          <label class="form-field">Asset name<input name="name" type="text" placeholder="SPDR S&amp;P 500 ETF"></label>
+          <label class="form-field">Asset class<select name="assetClass"><optgroup label="Equities"><option value="stock">Stock</option><option value="etf">ETF</option></optgroup><optgroup label="Digital assets"><option value="crypto">Crypto</option><option value="memecoin">Memecoin</option></optgroup><optgroup label="Other holdings"><option value="bond">Bond</option><option value="fund">Fund</option></optgroup></select></label>
+          <label class="form-field">Currency<input name="currency" type="text" maxlength="3" value="USD" required></label>
+          <label class="form-field">Market<input name="market" type="text" placeholder="NYSE Arca"></label>
+          <label class="form-field">Provider symbol<input name="providerSymbol" type="text" placeholder="SPY"></label>
+          <label class="form-field" data-dex-field hidden>Chain<input name="chain" type="text" placeholder="solana"></label>
+          <label class="form-field" data-dex-field hidden>Token contract address<input name="address" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        </div>
+      </div>
+      <footer class="dialog-actions"><button class="button button-plain" type="button" data-close-dialog>Cancel</button><button class="button button-primary" type="submit">Add asset</button></footer>
+    </form>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" hidden></p>
+</body>
+</html>

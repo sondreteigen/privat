@@ -1,0 +1,7 @@
+/dist/
+/node_modules/
+/.env*
+/.openai/
+/src/us-directory-snapshot.json.tmp
+*.log
+.DS_Store

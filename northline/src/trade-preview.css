@@ -1,0 +1,93 @@
+.trade-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: var(--console-gap, 16px);
+}
+
+.trade-forms {
+  display: grid;
+  min-width: 0;
+  gap: var(--console-gap, 16px);
+}
+
+.trade-layout [hidden] { display: none; }
+
+.trade-asset-field { color: #c4daeb; }
+.trade-terms { min-width: 0; margin: 0; padding: 0; border: 0; }
+.trade-terms:disabled { opacity: .68; }
+.trade-catalyst { color: #c3e9fc; }
+.trade-price-meta { color: #b6d5eb; }
+.trade-issues { padding-left: 1.25rem; color: #ffd2a2; }
+.trade-issues li + li { margin-top: .3rem; }
+
+.trade-comparison-heading, .trade-downside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem 1rem;
+}
+
+.trade-currency {
+  color: #b9d8eb;
+  font-family: var(--console-mono, monospace);
+  font-size: .82rem;
+}
+
+.trade-comparison {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  font-family: var(--console-mono, monospace);
+  font-size: .83rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.trade-comparison :is(th, td) {
+  padding: .64rem .55rem;
+  text-align: right;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--calculator-edge);
+}
+
+.trade-comparison th:first-child {
+  width: 34%;
+  text-align: left;
+}
+
+.trade-comparison thead th { color: #b7d8ee; background: #0b2034; font-weight: 650; }
+.trade-comparison tbody th { color: #ccdeee; font-weight: 530; }
+.trade-comparison tbody td:last-child { color: #ddf5ff; background: #123c523b; font-weight: 620; }
+.trade-comparison [data-trade-result="downside"] :is(th, td),
+.trade-comparison [data-trade-result="weight"] :is(th, td) { border-bottom-color: #2a516b; }
+
+.trade-downside {
+  padding: 12px;
+  border: 1px solid #2f6381;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #123048, #0c2136);
+}
+
+.trade-downside strong {
+  color: #c2edff;
+  font-family: var(--console-mono, monospace);
+  font-size: clamp(1.05rem, 2.1vw, 1.45rem);
+  overflow-wrap: anywhere;
+}
+
+.trade-downside strong[data-change="increase"] { color: #ffc0cf; }
+.trade-downside strong[data-change="decrease"] { color: #89e8c0; }
+.trade-allocation .calculator-table-wrap { max-height: 20rem; }
+
+@media (max-width: 1000px) {
+  .trade-layout { grid-template-columns: minmax(0, 1fr); }
+  .trade-forms { display: contents; }
+  .trade-forms > :last-child { grid-row: 3; }
+}
+
+@media (max-width: 460px) {
+  .trade-comparison { font-size: .75rem; }
+  .trade-comparison :is(th, td) { padding: .55rem .35rem; }
+  .trade-terms { gap: 10px; }
+}

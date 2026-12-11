@@ -1,0 +1,112 @@
+.rebalance-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: var(--console-gap, 16px);
+  align-items: start;
+}
+
+.rebalance-layout [hidden] { display: none; }
+.rebalance-targets { grid-column: 1 / -1; }
+.rebalance-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.rebalance-deposit-controls {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.rebalance-deposit-controls .button { margin-block-start: 24px; min-height: 39px; }
+.rebalance-status:empty { display: none; }
+.rebalance-status { color: #b9ebf9; }
+
+.rebalance-target-heading, .rebalance-identity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.rebalance-target-heading p { margin-top: 4px; }
+.rebalance-watch { grid-template-columns: minmax(0, 1fr) auto; align-items: center; width: min(100%, 23rem); }
+.rebalance-watch .calculator-action { min-height: 39px; }
+.rebalance-issues { color: #ffd2a2; padding-inline-start: 1.25rem; }
+.rebalance-issues li + li { margin-top: .3rem; }
+
+.rebalance-table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rebalance-table :is(th, td) {
+  padding: .68rem .64rem;
+  border-bottom: 1px solid var(--calculator-edge);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.rebalance-table thead th { color: #c2e2f5; background: #0b2034; font-weight: 620; }
+.rebalance-table thead th:first-child { width: 31%; border-radius: 6px 0 0 0; }
+.rebalance-table thead th:nth-child(3) { width: 16%; }
+.rebalance-table thead th:last-child { border-radius: 0 6px 0 0; }
+.rebalance-table tr:nth-child(even) { background: #10243a55; }
+.rebalance-table th strong { color: #e8f8ff; }
+.rebalance-table td strong { color: #cde3f5; font-family: var(--console-mono, monospace); font-weight: 610; }
+.rebalance-table small { display: block; margin-top: 4px; color: #a2bdd3; font-size: .76rem; font-weight: 400; line-height: 1.4; }
+.rebalance-table small:empty { display: none; }
+.rebalance-table .scenario-field-error { color: #ffc1ce; }
+.rebalance-table :is(th, td):nth-child(4) { background: #12354b3b; }
+.rebalance-table [data-buy="true"] [data-rebalance-buy] { color: #9bfae0; }
+.rebalance-table .rebalance-identity .calculator-action { min-height: 30px; padding-inline: 6px; }
+.rebalance-table .rebalance-cash { background: #0d253747; }
+
+.rebalance-weight-field { display: block; }
+.rebalance-weight-field > div { display: flex; align-items: center; gap: .3rem; width: min(100%, 7rem); color: #a2bdd3; }
+.rebalance-weight-field input { font-family: var(--console-mono, monospace); }
+.rebalance-mobile-label { display: none; }
+.rebalance-method p { padding: .7rem .65rem; }
+
+.rebalance-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .rebalance-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 650px) {
+  .rebalance-table, .rebalance-table tbody { display: block; }
+  .rebalance-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rebalance-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .4rem;
+    margin-bottom: .6rem;
+    padding: .25rem .35rem;
+    border: 1px solid var(--calculator-edge);
+    border-radius: 7px;
+    background: #091827;
+  }
+  .rebalance-table :is(th, td) { border: 0; padding: .45rem .3rem; }
+  .rebalance-table tbody th, .rebalance-table .rebalance-buy { grid-column: 1 / -1; }
+  .rebalance-table .rebalance-buy { border-top: 1px solid var(--calculator-edge); }
+  .rebalance-table tbody td:nth-child(4) { border-radius: 5px; }
+  .rebalance-mobile-label {
+    display: block;
+    margin-bottom: .25rem;
+    color: #adcce1;
+    font-family: var(--console-mono, monospace);
+    font-size: .75rem;
+  }
+  .rebalance-table .rebalance-cash { margin-bottom: 0; }
+}
