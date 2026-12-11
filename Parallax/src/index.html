@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b11">
+<title>Parallax — Monte Carlo-simulator for opsjoner</title>
+<meta name="description" content="Simuler europeiske opsjoner i 3D. Se sammenhengen mellom kursbaner, utbetaling, Monte Carlo-pris og Black–Scholes.">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+<script defer src="quant.js"></script><script defer src="space.js"></script><script defer src="charts.js"></script><script defer src="surface.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a href="#" class="brand" aria-label="Parallax, startside"><img src="logo.svg" alt="">Parallax</a>
+  <nav aria-label="Hovedmeny">
+    <button data-nav="simulation" class="selected">Simulator</button>
+    <button data-nav="scenarios">Scenarier<span id="badge"></span></button>
+    <button data-nav="method">Metode</button>
+  </nav>
+  <div class="actions">
+    <button class="btn" id="save" aria-label="Lagre scenario" title="Lagre scenario"><i data-icon="bookmark"></i><span>Lagre scenario</span></button>
+    <div class="relative"><button class="btn" id="export" aria-label="Eksporter" aria-expanded="false" aria-controls="exportMenu" title="Eksporter"><i data-icon="download"></i><span>Eksporter</span><i data-icon="down"></i></button>
+    <div class="menu" id="exportMenu" hidden>
+      <button data-file="analysis"><i data-icon="file"></i>Resultater · CSV</button>
+      <button data-file="paths"><i data-icon="activity"></i>Kursbaner · CSV</button>
+      <button data-file="image"><i data-icon="picture"></i>Grafikk · PNG</button>
+    </div></div>
+  </div>
+</div></header>
+<main class="wrap">
+<h1 class="sr">Monte Carlo-simulator for europeiske opsjoner</h1>
+<div id="workbench">
+  <aside class="panel" aria-label="Parametere">
+    <div class="flex aside-title"><h2><i data-icon="sliders"></i>Parametere</h2>
+     <button class="tool" id="reset" aria-label="Tilbakestill parametere" title="Tilbakestill parametere"><i data-icon="reset"></i></button>
+    </div>
+    <div class="seg types" aria-label="Opsjonstype" role="group">
+      <button data-type="call" aria-pressed="true"><i data-icon="call"></i>Call</button>
+      <button data-type="put" aria-pressed="false"><i data-icon="put"></i>Put</button>
+    </div>
+    <div id="inputs"></div>
+    <div class="nrow"><div class="flex"><label for="n">Antall simuleringer</label><button class="tool" id="seedBtn" title="Tilfeldighetsfrø" aria-label="Tilfeldighetsfrø"><i data-icon="settings"></i></button></div>
+      <div class="selectwrap"><select id="n" aria-label="Antall simuleringer"><option value="1000">1 000</option><option value="10000">10 000</option><option value="50000">50 000</option><option value="100000" selected>100 000</option><option value="250000">250 000</option><option value="500000">500 000</option><option value="1000000">1 000 000</option></select><i data-icon="down"></i></div>
+    </div>
+    <button id="run" class="primary"><i data-icon="play"></i><span>Kjør simulering</span></button>
+  </aside>
+  <section class="panel metrics" aria-label="Resultater" aria-live="polite">
+    <div class="metric"><div class="label">Opsjonspris<button data-help="price"></button></div><div class="num" id="price"></div></div>
+    <div class="metric"><div class="label">Black–Scholes<button data-help="bs"></button></div><div class="num" id="bs"></div></div>
+    <div class="metric"><div class="label">95 % konfidensintervall<button data-help="confidence"></button></div><div class="num" id="interval"></div></div>
+    <div class="metric"><div class="label">Sannsynlighet ITM<button data-help="itm"></button></div><div class="num" id="itm"></div></div>
+    <div class="warning" id="warning" hidden></div>
+  </section>
+  <section id="stage" class="panel">
+    <div id="plot">
+      <canvas id="space" aria-label="Roterbart diagram over simulerte kursbaner. Bruk piltastene for å endre synsvinkel." tabindex="0"></canvas>
+      <div class="chart-head flex">
+        <div class="chart-title"><h2>Monte Carlo</h2><span id="runInfo"></span></div>
+        <div class="viewtools">
+          <div class="seg mode" role="group" aria-label="Visning"><button data-mode="3d" aria-pressed="true"><i data-icon="box"></i>3D</button><button data-mode="2d" aria-pressed="false"><i data-icon="line"></i>2D</button></div>
+          <button class="tool boxed" id="expand" title="Fullskjerm" aria-label="Fullskjerm"><i data-icon="expand"></i></button>
+        </div>
+      </div>
+      <div class="legend"><span><b></b>Over strike</span><span><b></b>Under strike</span><span><b></b>Strike</span></div>
+      <div class="rotateNote"><i data-icon="rotate"></i>Dra for å rotere</div>
+      <div id="pathTip" class="float" hidden></div>
+    </div>
+    <div class="timeline">
+      <button class="play" id="play" aria-label="Spill av kursbaner" title="Spill av kursbaner"><i data-icon="play"></i></button>
+      <div id="day">Dag 180 <span>/ 180</span></div>
+      <input id="time" type="range" aria-label="Tid i simuleringen" min="0" max="1000" value="1000" step="1">
+      <button id="speed" title="Bytt avspillingshastighet" aria-label="Avspillingshastighet">1×</button>
+      <div class="sep"></div>
+      <button class="tool" id="camera" title="Tilbakestill visning" aria-label="Tilbakestill visning"><i data-icon="rotate"></i></button>
+    </div>
+  </section>
+</div>
+<div id="analysis">
+  <section class="panel minor">
+    <div class="flex"><h2>Sluttkursfordeling<button data-help="hist"></button></h2>
+      <div class="key"><b class="strike"></b><span id="strikeInfo"></span></div>
+    </div>
+    <div class="smallplot"><canvas id="hist" aria-label="Fordeling av sluttkurser for alle simuleringene"></canvas><div class="float" hidden></div></div>
+    <div class="smalllegend"><span><b class="dot purple"></b><span id="below"></span></span><span><b class="dot"></b><span id="above"></span></span></div>
+  </section>
+  <section class="panel minor">
+    <div class="flex"><h2>Konvergens<button data-help="curve"></button></h2><div id="seInfo"></div></div>
+    <div class="smallplot"><canvas id="curve" aria-label="Monte Carlo-estimat og konfidensintervall mot antall simuleringer"></canvas><div class="float" hidden></div></div>
+    <div class="smalllegend"><span><b class="line"></b>Monte Carlo</span><span><b class="strike"></b>Black–Scholes</span><span id="confKey"><b class="block"></b>95 % KI</span></div>
+  </section>
+  <section class="panel greeks">
+    <div class="flex"><h2>Sensitivitet<button data-help="greeks"></button></h2><span>Black–Scholes</span></div>
+    <div id="sens"></div>
+  </section>
+  <section class="panel surface">
+    <div class="surface-panel">
+      <div class="flex"><h2><i data-icon="box"></i>Prisflate</h2><button class="tool" id="surfaceReset" aria-label="Tilbake til dagens spotpris og volatilitet" title="Tilbake til dagens spotpris og volatilitet"><i data-icon="reset"></i></button></div>
+      <p>Velg et punkt på flaten for å se hva opsjonen ville kostet med en annen spotpris og volatilitet.</p>
+      <dl>
+        <div><dt>Spotpris</dt><dd id="surfaceSpot"></dd></div>
+        <div><dt>Volatilitet</dt><dd id="surfaceVol"></dd></div>
+        <div><dt>Black–Scholes</dt><dd id="surfacePrice"></dd></div>
+        <div><dt>Endring i pris</dt><dd id="surfaceChange"></dd></div>
+      </dl>
+      <button disabled id="usePoint" class="btn">Simuler valgt punkt</button>
+    </div>
+    <div class="surface-canvas">
+      <canvas id="surface" aria-label="Black–Scholes-pris som funksjon av spotpris og volatilitet. Bruk piltastene for å velge et punkt og Enter for å simulere." tabindex="0"></canvas>
+    </div>
+  </section>
+</div>
+<footer><span>Europeisk opsjon · Geometrisk brownsk bevegelse</span> <button id="footMethod">Om beregningene <i data-icon="book"></i></button></footer>
+</main>
+<dialog id="dialog"><div class="flex modal-head"><h2 id="modalTitle"></h2><button class="tool" aria-label="Lukk" id="close"><i data-icon="close"></i></button></div><div id="body"></div></dialog>
+<div id="hint" role="tooltip" hidden></div><div role="status" id="toast" hidden></div>
+</body>
+</html>
